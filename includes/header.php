@@ -38,7 +38,8 @@ if (!$isPublicPage) {
         <li><a href="services.php">Services</a></li>
         <li><a href="about.php">About</a></li>
         <li><a href="contact.php">Contact</a></li>
-                <?php if (($_SESSION['role'] ?? '') === 'admin'): ?>
+                  <?php if (($_SESSION['role'] ?? '') === 'admin'): ?>
+          <li><a href="categories.php">Categories</a></li>
           <li><a href="admin-messages.php">Messages</a></li>
         <?php endif; ?>
         <li><span class="nav-user">Hi, <?= e($_SESSION['user_name']) ?></span></li>

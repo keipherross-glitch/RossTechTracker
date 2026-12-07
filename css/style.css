@@ -297,3 +297,8 @@ select:focus { outline: none; border-color: var(--cyan); box-shadow: 0 0 8px var
     opacity: 0; pointer-events: none; transition: opacity 0.3s; z-index: 5;
 }
 .tooltip:hover::after, .tooltip:focus::after { opacity: 1; }
+/* Categories page */
+.inline-form { display: flex; gap: 8px; align-items: center; margin: 0; }
+.inline-form input { flex: 1; min-width: 150px; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+button:disabled { opacity: 0.4; cursor: not-allowed; box-shadow: none; }
