@@ -33,12 +33,12 @@ if (!$isPublicPage) {
     <a class="logo" href="index.php">RossTech <span class="accent">Expense Tracker</span></a>
     <ul>
       <?php if (is_logged_in()): ?>
-                <li><a href="index.php">Dashboard</a></li>
+        <li><a href="index.php">Dashboard</a></li>
         <li><a href="expenses.php">Expenses</a></li>
         <li><a href="services.php">Services</a></li>
         <li><a href="about.php">About</a></li>
         <li><a href="contact.php">Contact</a></li>
-                  <?php if (($_SESSION['role'] ?? '') === 'admin'): ?>
+        <?php if (($_SESSION['role'] ?? '') === 'admin'): ?>
           <li><a href="categories.php">Categories</a></li>
           <li><a href="admin-messages.php">Messages</a></li>
         <?php endif; ?>
@@ -46,7 +46,7 @@ if (!$isPublicPage) {
         <li><a href="logout.php">Log out</a></li>
       <?php else: ?>
         <li><a href="login.php">Log in</a></li>
-               <li><a class="nav-cta" href="register.php">Get started</a></li>
+        <li><a class="nav-cta" href="register.php">Get started</a></li>
       <?php endif; ?>
       <li><button id="theme-toggle" type="button" aria-pressed="false">Light mode</button></li>
     </ul>
