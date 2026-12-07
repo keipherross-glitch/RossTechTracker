@@ -341,3 +341,5 @@ details p { margin: 10px 0 0; }
     .auth-split { grid-template-columns: 1fr; }
     .auth-hero h1 { font-size: 1.9rem; }
 }
+/* Keep Filter and Reset the same height */
+.filter-bar .btn-small { display: inline-flex; align-items: center; box-sizing: border-box; height: 36px; }
