@@ -302,3 +302,42 @@ select:focus { outline: none; border-color: var(--cyan); box-shadow: 0 0 8px var
 .inline-form input { flex: 1; min-width: 150px; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 button:disabled { opacity: 0.4; cursor: not-allowed; box-shadow: none; }
+/* ===== SPENDWISE-STYLE LAYOUT ADDITIONS ===== */
+
+/* Header call-to-action button (logged-out navbar) */
+nav a.nav-cta { display: inline-block; padding: 8px 18px; margin: 0 6px; background-color: var(--cyan); color: var(--bg); font-weight: bold; border-radius: 20px; }
+nav a.nav-cta:hover { color: var(--bg); text-shadow: none; box-shadow: 0 0 12px var(--cyan); }
+
+/* Login page: hero text on the left, login card on the right */
+.auth-split { display: grid; grid-template-columns: 1.1fr 1fr; gap: 30px; align-items: center; margin-top: 20px; }
+.auth-split .auth-card { max-width: none; margin: 0; }
+.auth-hero h1 { font-size: 2.4rem; line-height: 1.2; }
+.auth-points { list-style: none; padding: 0; margin: 20px 0 0; }
+.auth-points li { padding-left: 28px; margin-bottom: 8px; position: relative; }
+.auth-points li::before { content: "\2713"; position: absolute; left: 0; color: var(--cyan); font-weight: bold; }
+
+/* Hero preview card on the About page */
+.preview { flex: 1; background-color: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
+.preview-title { margin: 0 0 10px; color: var(--cyan); font-weight: bold; }
+.preview-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--border); }
+.preview-row.total { border-bottom: 0; color: var(--cyan); }
+
+/* Quotes */
+.quote { margin: 0; padding: 18px 20px; background-color: var(--bg); border-left: 4px solid var(--cyan); border-radius: 8px; }
+.quote p { margin: 0 0 10px; font-style: italic; }
+.quote footer { background: none; padding: 0; text-align: left; color: var(--cyan); font-size: 0.85rem; }
+
+/* FAQ */
+details { background-color: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 14px 18px; margin-bottom: 10px; transition: border-color 0.3s; }
+details:hover, details[open] { border-color: var(--cyan); }
+summary { cursor: pointer; font-weight: bold; color: var(--cyan); }
+details p { margin: 10px 0 0; }
+
+/* Call-to-action band */
+.cta-band { text-align: center; border: 1px solid var(--cyan); box-shadow: 0 0 25px rgba(14, 246, 255, 0.2); }
+
+/* Stack the login layout on tablets and phones */
+@media (max-width: 800px) {
+    .auth-split { grid-template-columns: 1fr; }
+    .auth-hero h1 { font-size: 1.9rem; }
+}

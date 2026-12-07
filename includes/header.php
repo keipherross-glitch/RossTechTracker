@@ -46,7 +46,7 @@ if (!$isPublicPage) {
         <li><a href="logout.php">Log out</a></li>
       <?php else: ?>
         <li><a href="login.php">Log in</a></li>
-        <li><a href="register.php">Register</a></li>
+               <li><a class="nav-cta" href="register.php">Get started</a></li>
       <?php endif; ?>
       <li><button id="theme-toggle" type="button" aria-pressed="false">Light mode</button></li>
     </ul>
