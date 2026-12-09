@@ -47,3 +47,6 @@ CREATE TABLE messages (
 INSERT INTO categories (name) VALUES
   ('Cloud Services'), ('Network Equipment'), ('Data & Storage'),
   ('Hardware'), ('Software Licences'), ('Client Project Costs'), ('Other');
+
+  ALTER TABLE messages
+  ADD COLUMN topic VARCHAR(30) NOT NULL DEFAULT 'General' AFTER email;

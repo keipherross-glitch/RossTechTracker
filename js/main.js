@@ -64,4 +64,18 @@ document.addEventListener('DOMContentLoaded', function () {
     message.addEventListener('input', updateCount);
     updateCount();
   }
+
+    /* ----- Feature 5: contact form, stop double sending ----- */
+  var contactForm = document.getElementById('contactForm');
+  if (contactForm) {
+    contactForm.addEventListener('submit', function () {
+      var btn = contactForm.querySelector('button[type="submit"]');
+      // Only lock the button when the browser's own checks have passed
+      if (btn && contactForm.checkValidity()) {
+        btn.disabled = true;
+        btn.textContent = 'Sending...';
+      }
+    });
+  }
+  
 });
