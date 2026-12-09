@@ -2,10 +2,9 @@
 /**
  * includes/db.php
  * Creates one PDO connection ($pdo) shared by every page.
- * Works with local XAMPP and with Aiven (which needs a port and SSL).
- * Credentials come from includes/config.php.
+ * Uses the DB_* constants defined in config.php.
  */
-$config = require __DIR__ . '/config.php';
+require_once __DIR__ . '/config.php';   // defines DB_* constants and the MySQLi $link
 
 $options = [
     PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,  // throw on errors
@@ -14,15 +13,15 @@ $options = [
 ];
 
 // When a CA file is configured (Aiven), connect over SSL
-if ($config['ssl_ca'] !== '') {
-    $options[PDO::MYSQL_ATTR_SSL_CA] = $config['ssl_ca'];
+if (DB_SSL_CA !== '') {
+    $options[PDO::MYSQL_ATTR_SSL_CA] = DB_SSL_CA;
 }
 
 try {
     $pdo = new PDO(
-        "mysql:host={$config['host']};port={$config['port']};dbname={$config['name']};charset=utf8mb4",
-        $config['user'],
-        $config['pass'],
+        'mysql:host=' . DB_HOST . ';port=' . DB_PORT . ';dbname=' . DB_NAME . ';charset=utf8mb4',
+        DB_USERNAME,
+        DB_PASSWORD,
         $options
     );
 } catch (PDOException $e) {
