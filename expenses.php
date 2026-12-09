@@ -1,8 +1,8 @@
 <?php
 /**
  * expenses.php: list the logged-in user's expenses (READ).
- * Supports searching by description and filtering by category.
- * All queries are prepared statements scoped to the user's id.
+ * The table comes from includes/expense-table.php. js/expenses.js (jQuery)
+ * reloads it with Ajax while the user types, so the page never refreshes.
  */
 require_once __DIR__ . '/includes/auth.php';
 require_login();
@@ -21,29 +21,6 @@ $categories = $pdo->query('SELECT id, name FROM categories ORDER BY name')->fetc
 $search     = trim($_GET['q'] ?? '');
 $categoryId = (int) ($_GET['category'] ?? 0);
 
-// Build the query step by step, adding a condition only when a filter is used
-$sql = 'SELECT e.id, e.description, e.amount, e.expense_date, c.name AS category
-        FROM expenses e
-        JOIN categories c ON c.id = e.category_id
-        WHERE e.user_id = ?';
-$params = [$userId];
-
-if ($search !== '') {
-    $sql .= ' AND e.description LIKE ?';
-    $params[] = '%' . $search . '%';
-}
-if ($categoryId > 0) {
-    $sql .= ' AND e.category_id = ?';
-    $params[] = $categoryId;
-}
-$sql .= ' ORDER BY e.expense_date DESC, e.id DESC';
-
-$stmt = $pdo->prepare($sql);
-$stmt->execute($params);
-$expenses = $stmt->fetchAll();
-
-$total = array_sum(array_map('floatval', array_column($expenses, 'amount')));
-
 $pageTitle = 'Expenses';
 require __DIR__ . '/includes/header.php';
 ?>
@@ -58,10 +35,10 @@ require __DIR__ . '/includes/header.php';
 <?php endif; ?>
 
 <section>
-  <form method="get" action="expenses.php" class="filter-bar">
+  <form method="get" action="expenses.php" class="filter-bar" id="filterForm">
     <div>
       <label for="q">Search description</label>
-      <input type="search" id="q" name="q" value="<?= e($search) ?>" placeholder="e.g. Azure">
+      <input type="search" id="q" name="q" value="<?= e($search) ?>" placeholder="e.g. Azure" autocomplete="off">
     </div>
     <div>
       <label for="category">Category</label>
@@ -75,50 +52,21 @@ require __DIR__ . '/includes/header.php';
       </select>
     </div>
     <button type="submit" class="btn btn-small">Filter</button>
-    <a href="expenses.php" class="btn btn-small">Reset</a>
+    <a href="expenses.php" class="btn btn-small" id="resetFilter">Reset</a>
   </form>
 
   <p><a href="expense-form.php" class="btn btn-small">+ Add expense</a></p>
 
-  <?php if (!$expenses): ?>
-    <p>No expenses found.</p>
-  <?php else: ?>
-    <div class="table-wrap">
-      <table>
-        <caption>Showing <?= count($expenses) ?> expense(s), total $<?= number_format($total, 2) ?></caption>
-        <thead>
-          <tr>
-            <th scope="col">Date</th>
-            <th scope="col">Description</th>
-            <th scope="col">Category</th>
-            <th scope="col" class="num">Amount</th>
-            <th scope="col">Actions</th>
-          </tr>
-        </thead>
-        <tbody>
-          <?php foreach ($expenses as $row): ?>
-            <tr>
-              <td><?= e(date('d M Y', strtotime($row['expense_date']))) ?></td>
-              <td><?= e($row['description']) ?></td>
-              <td><?= e($row['category']) ?></td>
-              <td class="num">$<?= number_format((float) $row['amount'], 2) ?></td>
-              <td class="table-actions">
-                <a href="expense-form.php?id=<?= (int) $row['id'] ?>" class="btn btn-small"
-                   title="Edit this expense">Edit</a>
-                <!-- Delete is a POST form with a CSRF token, never a plain link -->
-                <form method="post" action="expense-delete.php"
-                      onsubmit="return confirm('Delete this expense?');">
-                  <?= csrf_field() ?>
-                  <input type="hidden" name="id" value="<?= (int) $row['id'] ?>">
-                  <button type="submit" class="btn btn-small btn-danger" title="Delete this expense">Delete</button>
-                </form>
-              </td>
-            </tr>
-          <?php endforeach; ?>
-        </tbody>
-      </table>
-    </div>
-  <?php endif; ?>
+  <!-- Messages from Ajax actions (for example "Expense deleted.") appear here -->
+  <div id="ajax-message" role="status" aria-live="polite"></div>
+
+  <!-- The table is loaded here, and replaced by Ajax when the filters change -->
+  <div id="expense-results">
+    <?php require __DIR__ . '/includes/expense-table.php'; ?>
+  </div>
 </section>
 
-<?php require __DIR__ . '/includes/footer.php'; ?>
+<?php
+$extraScripts = ['js/expenses.js'];   // footer.php loads these after jQuery
+require __DIR__ . '/includes/footer.php';
+?>

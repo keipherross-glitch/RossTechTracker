@@ -356,3 +356,6 @@ details p { margin: 10px 0 0; }
 .info-card svg { flex-shrink: 0; color: var(--cyan); }
 .info-card.highlight svg { color: var(--bg); }
 .contact-info { align-content: start; }
+/* Ajax feedback on the Expenses page */
+#expense-results.is-loading { opacity: 0.5; transition: opacity 0.2s; }
+#ajax-message:empty { display: none; }
