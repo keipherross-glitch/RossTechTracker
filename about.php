@@ -23,7 +23,7 @@ require __DIR__ . '/includes/header.php';
 
     <!-- Simple preview card (sample figures only) -->
     <aside class="preview" aria-label="Example of the spending summary">
-      <p class="preview-title">Example month</p>
+      <p class="preview-title">Example January</p>
       <div class="preview-row"><span>Cloud Services</span><strong>$1,240.00</strong></div>
       <div class="preview-row"><span>Network Equipment</span><strong>$865.50</strong></div>
       <div class="preview-row"><span>Software Licences</span><strong>$420.00</strong></div>
