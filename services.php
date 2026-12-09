@@ -17,6 +17,7 @@ require __DIR__ . '/includes/header.php';
   <div class="card-grid">
 
     <article class="card">
+      <img class="card-img" src="images/cloud.webp" alt="Rows of servers in a data center" width="400" height="250" loading="lazy">
       <h3>Cloud</h3>
       <p>Moving and running your systems on platforms like Azure.</p>
       <ul>
@@ -30,6 +31,7 @@ require __DIR__ . '/includes/header.php';
     </article>
 
     <article class="card">
+      <img class="card-img" src="images/Data.webp" alt="Analytics dashboard with charts on a screen" width="400" height="250" loading="lazy">
       <h3>Data</h3>
       <p>Keeping your information organised, safe and recoverable.</p>
       <ul>
@@ -43,6 +45,7 @@ require __DIR__ . '/includes/header.php';
     </article>
 
     <article class="card">
+      <img class="card-img" src="images/Network.webp" alt="Network cables connected to a switch" width="400" height="250" loading="lazy">
       <h3>Network</h3>
       <p>Fast, secure connections for offices and remote teams.</p>
       <ul>

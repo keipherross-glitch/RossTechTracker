@@ -343,3 +343,11 @@ details p { margin: 10px 0 0; }
 }
 /* Keep Filter and Reset the same height */
 .filter-bar .btn-small { display: inline-flex; align-items: center; box-sizing: border-box; height: 36px; }
+/* ===== PHOTOS ===== */
+/* These classes override your general "section img" size rule */
+.card-img, .hero-img { width: 100%; height: auto; object-fit: cover; border-radius: 10px; display: block; }
+.card-img { aspect-ratio: 16 / 10; margin-bottom: 12px; }
+.hero-img { aspect-ratio: 3 / 2; margin-top: 20px; }
+
+/* No zoom or glow on these photos (your img:hover rule would otherwise apply) */
+.card-img:hover, .hero-img:hover { transform: none; box-shadow: none; }

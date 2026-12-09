@@ -46,32 +46,53 @@ $isPublicPage = true;
 require __DIR__ . '/includes/header.php';
 ?>
 
-<section class="auth-card">
-  <h1>Log in</h1>
+<div class="auth-split">
 
-  <?php if (isset($_GET['registered'])): ?>
-    <div class="alert alert-success" role="status">Account created. You can log in now.</div>
-  <?php endif; ?>
-  <?php if (isset($_GET['loggedout'])): ?>
-    <div class="alert alert-success" role="status">You have been logged out.</div>
-  <?php endif; ?>
-  <?php if ($error): ?>
-    <div class="alert alert-error" role="alert"><?= e($error) ?></div>
-  <?php endif; ?>
+  <!-- Left: hero text and photo -->
+  <div class="auth-hero">
+    <h1>Take control of your IT spending.</h1>
+    <p>
+      Log cloud, data and network costs in one secure place, and see exactly
+      where the money goes.
+    </p>
+    <ul class="auth-points">
+      <li>Log expenses in seconds</li>
+      <li>See spending by category at a glance</li>
+      <li>Your records stay private to your account</li>
+    </ul>
+    <img class="hero-img" src="images/Login-hero.avif"
+         alt="Laptop showing a spending dashboard" width="560" height="360">
+  </div>
 
-  <form method="post" action="login.php">
-    <?= csrf_field() ?>
+  <!-- Right: login card -->
+  <section class="auth-card">
+    <h2>Log in</h2>
 
-    <label for="email">Email <span class="required">*</span></label>
-    <input type="email" id="email" name="email" value="<?= e($email) ?>" required autofocus>
+    <?php if (isset($_GET['registered'])): ?>
+      <div class="alert alert-success" role="status">Account created. You can log in now.</div>
+    <?php endif; ?>
+    <?php if (isset($_GET['loggedout'])): ?>
+      <div class="alert alert-success" role="status">You have been logged out.</div>
+    <?php endif; ?>
+    <?php if ($error): ?>
+      <div class="alert alert-error" role="alert"><?= e($error) ?></div>
+    <?php endif; ?>
 
-    <label for="password">Password <span class="required">*</span></label>
-    <input type="password" id="password" name="password" required>
+    <form method="post" action="login.php">
+      <?= csrf_field() ?>
 
-    <button type="submit" class="btn">Log in</button>
-  </form>
+      <label for="email">Email <span class="required">*</span></label>
+      <input type="email" id="email" name="email" value="<?= e($email) ?>" required autofocus>
 
-  <p class="auth-note">New here? <a href="register.php">Create an account</a></p>
-</section>
+      <label for="password">Password <span class="required">*</span></label>
+      <input type="password" id="password" name="password" required>
+
+      <button type="submit" class="btn">Log in</button>
+    </form>
+
+    <p class="auth-note">New here? <a href="register.php">Create an account</a></p>
+  </section>
+
+</div>
 
 <?php require __DIR__ . '/includes/footer.php'; ?>
