@@ -1,3 +1,6 @@
 .git
 sql
 docs
+setup.php
+make-admin.php
+dbtest.php
